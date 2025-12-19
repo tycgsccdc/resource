@@ -52,7 +52,7 @@ Service A 不跟 IdP 換 Token，直接用私鑰簽發 JWT 送給 Service B；Se
 
 ### JWT 場景比較與難度評估
 
-| 特性 | Account SSO JWT (使用者)(既有SSO技術) | Agent/Service JWT (機器) |
+| 特性 | Account SSO JWT (使用者)| Agent/Service JWT (機器) |
 | :--- | :--- | :--- |
 | **主要對象** | 人類使用者 (User) | 程式/服務 (Machine) |
 | **OAuth 模式** | Authorization Code Flow | Client Credentials Flow |
@@ -133,3 +133,4 @@ JWT結構 ![JWT圖片](https://www.miniorange.com/blog/assets/2023/jwt-structure
 *   **關注 MCP**：若要開發連接器，請優先研究 MCP 協議。
 *   **導入 AGENTS.md**：在專案中加入此文件，為未來的 AI 協作做準備。
 *   **生態整合**：未來的開發將更像「積木組裝」，而非從零打造。
+
