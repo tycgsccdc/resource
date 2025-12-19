@@ -67,6 +67,9 @@ Service A 不跟 IdP 換 Token，直接用私鑰簽發 JWT 送給 Service B；Se
 *   **Service 建議**：將其視為「進階版 API Key」，重點在於 Secret 的安全保管。
 
 
+JWT結構 ![JWT圖片](https://www.miniorange.com/blog/assets/2023/jwt-structure.webp)
+
+
 #### 參考來源網站:
 *   Auth0 (OIDC 介紹): [Understand the OpenID Connect (OIDC) Flow](https://auth0.com/docs/get-started/authentication-and-authorization-flow/authorization-code-flow)
 *   Auth0 (M2M 流程): [Client Credentials Flow](https://auth0.com/docs/get-started/authentication-and-authorization-flow/client-credentials-flow)
@@ -81,27 +84,27 @@ Service A 不跟 IdP 換 Token，直接用私鑰簽發 JWT 送給 Service B；Se
 ### 1. SaaS 類 (類似 App Store 模式)
 適合想快速擁有「註冊 + 分享」功能，且不需自己維護基礎建設。
 
-*   **Coze (扣子) - 最推薦 -(中國 字節跳動)**
+*   [**Coze (扣子) - (中國字節跳動)**](https://www.coze.com/)
     *   **優勢**：目前最成熟的 Agent 市集模式。
     *   **權限管理**：發布時可選「私有」、「團隊共享」或「發布到商店」。
     *   **API 能力**：支援將 Agent 發布為 API (Service JWT 場景)。
-*   **Poe**
+*   [**Poe**](https://poe.com/)
     *   **優勢**：強調社群分享，一鍵開放給大眾使用。
     *   **缺點**：API 串接能力較弱，偏向 C 端聊天。
 
 ### 2. 企業級 (Enterprise IT 管理)
 適合需嚴格控管資安、整合公司內部 AD 權限的場景。
 
-*   **Microsoft Entra Agent ID (原 Azure AD)**
+*   [**Microsoft Entra Agent ID (原 Azure AD)**](https://docs.microsoft.com/zh-tw/entra/identity/)
     *   **核心概念**：將 AI Agent 視為一種「數位身分 (Identity)」。
     *   **功能**：解決「誰可以呼叫這個 Agent」的 SSO/JWT 驗證問題，支援 Service-to-Service 授權。
-*   **TrueFoundry**
+*   [**TrueFoundry**](https://www.truefoundry.com/)
     *   **功能**：企業內部的 AI 模型與 Agent 註冊中心，具備審核與監控機制。
 
 ### 3. 開源自架 (Open Source Framework)
 適合希望完全掌握程式碼與資料，建立私有分享平台。
 
-*   **Dify.AI (開源版)**
+*   [**Dify.AI (開源版)**](https://github.com/langgenius/dify/)
     *   **實作**：自架 Dify 服務，開啟多租戶模式。
     *   **分享**：內建「Explore (探索)」頁面供內部共享，亦可產生 Web App URL 對外開放。
 
@@ -116,14 +119,10 @@ Service A 不跟 IdP 換 Token，直接用私鑰簽發 JWT 送給 Service B；Se
 
 | 協議名稱 | 原捐贈者 | 作用與解決的問題 |
 | :--- | :--- | :--- |
-| **Model Context Protocol (MCP)** | **Anthropic** | **連接標準**：定義 AI 模型如何連接外部數據與工具。讓 AI 連接資料源像插 USB 一樣通用，無需為每個服務重寫 Connector。 |
-| **AGENTS.md** | **OpenAI** | **文件標準**：Agent 的「說明書」。定義專案結構與規則的 Markdown 格式，讓 Agent 能迅速理解代碼庫與規範。 |
-| **goose** | **Block** | **執行框架**：本地端優先 (Local-first) 的 Agent 執行環境，專注於編碼與測試任務的可靠性。 |
+| [**Model Context Protocol (MCP)**](https://modelcontextprotocol.io/docs/getting-started/intro) | **Anthropic** | **連接標準**：定義 AI 模型如何連接外部數據與工具。讓 AI 連接資料源像插 USB 一樣通用，無需為每個服務重寫 Connector。 |
+| [**AGENTS.md**](https://github.com/openai/agents.md) | **OpenAI** | **文件標準**：Agent 的「說明書」。定義專案結構與規則的 Markdown 格式，讓 Agent 能迅速理解代碼庫與規範。 |
+| [**goose**](https://block.github.io/goose/) | **Block** | **執行框架**：本地端優先 (Local-first) 的 Agent 執行環境，專注於編碼與測試任務的可靠性。 |
 
-### 相關連結
-* Model Context Protocol [MCP](https://modelcontextprotocol.io/docs/getting-started/intro)
-* AGENTS.md [AGENTS.md](https://github.com/openai/agents.md)
-* goose [goose](https://block.github.io/goose/)
 
 ### 未來規則願景
 1.  **互通性 (Interoperability)**：不同廠牌的 Agent (如 Dify vs. Copilot) 應能透過標準協議互相指揮、呼叫。
